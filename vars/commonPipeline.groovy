@@ -34,7 +34,7 @@ def call(String serviceName) {
         dir(serviceName) {
 
             sh """
-                docker build -t ${serviceName}:latest .
+                docker build -t ${imageName} .
             """
         }
     }
