@@ -80,15 +80,17 @@ def call(String serviceName) {
         }
     }
 
-     stage("QualityGate Check Of - ${serviceName}") {
+     stage("Maven Build - ${serviceName}") {
 
-        echo "Qualitych checking of service: ${serviceName}"
+        echo "Building service: ${serviceName}"
 
         dir(serviceName) {
 
-          timeout(time: 1, unit: 'MINUTES') {
+            timeout(time: 1, unit: 'MINUTES') {
 
             waitForQualityGate abortPipeline: false
+                
+            }
         }
     }
      
@@ -104,4 +106,4 @@ def call(String serviceName) {
             """
         }
     }
-}
+
