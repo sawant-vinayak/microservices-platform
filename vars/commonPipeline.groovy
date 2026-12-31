@@ -40,8 +40,8 @@ def call(String serviceName) {
                 allowMissing: false,
                 alwaysLinkToLastBuild: false,
                 keepAll: true,
-                reportDir: 'reports/${serviceName}',
-                reportFiles: 'trivy-fs-reports/${serviceName}-report.html',
+                reportDir: 'reports',
+                reportFiles: '${serviceName}-trivy-fs-reports.html',
                 reportName: "Trivy FS Report - ${serviceName}"
             ]
         )
