@@ -70,22 +70,12 @@ def call(String serviceName) {
 
             withSonarQubeEnv('sonar-server') {
 
-                sh '''
-                    echo "===== DEBUG ====="
-                    pwd
-                    which mvn
-                    mvn --version
-                    echo "SONAR_HOST_URL=$SONAR_HOST_URL"
-                    ls -la
-                    echo "================="
-                '''
-
-                sh """
+                    sh """
                     mvn clean verify \
                     org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                    -Dsonar.projectKey=${service.sonarKey} \
-                    -Dsonar.projectName=${service.name}
-                """
+                    -Dsonar.projectKey=Shared-Library-MS-Project-${service.sonarKey} \
+                    -Dsonar.projectName=Shared-Library-MS-Project-${service.name}
+                    """
             }
         }
     }
