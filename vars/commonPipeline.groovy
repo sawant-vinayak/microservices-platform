@@ -24,14 +24,14 @@ def call(String serviceName) {
         dir(serviceName) {
 
             sh '''
-            mkdir -p reports
+            mkdir -p reports/${serviceName}
 
             trivy fs \
             --severity HIGH,CRITICAL \
             --scanners vuln,secret,misconfig \
             --format template \
             --template "@/usr/local/share/trivy/templates/html.tpl" \
-            -o reports/trivy-fs-report.html \
+            -o reports/${serviceName}/trivy-fs-reports/${serviceName}-report.html \
             .
             '''
 
@@ -40,8 +40,8 @@ def call(String serviceName) {
                 allowMissing: false,
                 alwaysLinkToLastBuild: false,
                 keepAll: true,
-                reportDir: 'reports',
-                reportFiles: 'trivy-fs-report.html',
+                reportDir: 'reports/${serviceName}',
+                reportFiles: 'trivy-fs-reports/${serviceName}-report.html',
                 reportName: "Trivy FS Report - ${serviceName}"
             ]
         )
@@ -61,6 +61,17 @@ def call(String serviceName) {
         }
     }
 
+
+    stage("Sonar-Scan - ${serviceName}") {
+
+        echo "Building service: ${serviceName}"
+
+        dir(serviceName) {
+
+            sh 'mvn clean package'
+        }
+    }
+    
     stage("Docker Build - ${serviceName}") {
 
         echo "Building Docker image: ${serviceName}"
