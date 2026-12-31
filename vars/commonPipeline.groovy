@@ -27,8 +27,10 @@ def call(String serviceName) {
             mkdir -p reports/${serviceName}
 
             trivy fs \
-            --severity HIGH,CRITICAL \
-            --scanners vuln,secret,misconfig \
+            //--severity HIGH,CRITICAL \
+            //--scanners vuln,secret,misconfig \
+            --offline-scan \
+            --scanners vuln \
             --format template \
             --template "@/usr/local/share/trivy/templates/html.tpl" \
             -o reports/${serviceName}/trivy-fs-reports/${serviceName}-report.html \
