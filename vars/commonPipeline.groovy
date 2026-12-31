@@ -80,9 +80,9 @@ def call(String serviceName) {
         }
     }
 
-     stage("Maven Build - ${serviceName}") {
+     stage("Quality Gate Check - ${serviceName}") {
 
-        echo "Building service: ${serviceName}"
+        echo "Quality Check Service of: ${serviceName}"
 
         dir(serviceName) {
 
