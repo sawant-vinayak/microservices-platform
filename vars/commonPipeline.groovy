@@ -27,8 +27,6 @@ def call(String serviceName) {
             mkdir -p reports/${serviceName}
 
             trivy fs \
-            //--severity HIGH,CRITICAL \
-            //--scanners vuln,secret,misconfig \
             --offline-scan \
             --scanners vuln \
             --format template \
