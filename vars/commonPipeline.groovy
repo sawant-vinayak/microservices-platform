@@ -79,6 +79,16 @@ def call(String serviceName) {
             }
         }
     }
+
+     stage("QualityGate Check of : ${serviceName}"
+
+        dir(serviceName) {
+
+            timeout(time: 1, unit: 'MINUTES') {
+
+            waitForQualityGate abortPipeline: false
+        }
+    }
     
     stage("Docker Build - ${serviceName}") {
 
