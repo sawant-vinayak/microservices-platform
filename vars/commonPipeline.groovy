@@ -80,15 +80,18 @@ def call(String serviceName) {
         }
     }
 
-     stage("QualityGate Check of : ${serviceName}"
+     stage("QualityGate Check Of - ${serviceName}") {
+
+        echo "Qualitych checking of service: ${serviceName}"
 
         dir(serviceName) {
 
-            timeout(time: 1, unit: 'MINUTES') {
+          timeout(time: 1, unit: 'MINUTES') {
 
             waitForQualityGate abortPipeline: false
         }
     }
+     
     
     stage("Docker Build - ${serviceName}") {
 
