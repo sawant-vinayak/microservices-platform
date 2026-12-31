@@ -1,3 +1,18 @@
+@Library('microservices-library') _
+
+def services = [
+    'bank-service',
+    'cart-service',
+    'email-service',
+    'kyc-service',
+    'loan-service',
+    'payment-gateway',
+    'profile-service',
+    'transaction-service',
+    'user-service',
+    'wallet-service'
+]
+
 pipeline {
 
     agent any
@@ -35,38 +50,22 @@ pipeline {
             }
         }
 
-        stage('Load Common Pipeline') {
+        stage('Execute Shared Library') {
 
             steps {
 
                 script {
 
-                    def commonPipeline =
-                        load 'jenkins/commonPipeline.groovy'
-
                     if (params.SERVICE_NAME == 'ALL') {
-
-                        def services = [
-                            'bank-service',
-                            'cart-service',
-                            'email-service',
-                            'kyc-service',
-                            'loan-service',
-                            'payment-gateway',
-                            'profile-service',
-                            'transaction-service',
-                            'user-service',
-                            'wallet-service'
-                        ]
 
                         services.each { service ->
 
-                            commonPipeline.call(service)
+                            commonPipeline(service)
                         }
 
                     } else {
 
-                        commonPipeline.call(
+                        commonPipeline(
                             params.SERVICE_NAME
                         )
                     }
