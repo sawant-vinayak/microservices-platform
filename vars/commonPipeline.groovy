@@ -31,7 +31,7 @@ def call(String serviceName) {
             --scanners vuln \
             --format template \
             --template "@/usr/local/share/trivy/templates/html.tpl" \
-            -o reports/trivy-fs-reports/${serviceName}-report.html \
+            -o reports/${serviceName}-trivy-fs-reports.html \
             .
             '''
 
