@@ -64,11 +64,29 @@ def call(String serviceName) {
 
     stage("Sonar-Scan - ${serviceName}") {
 
-        echo "Building service: ${serviceName}"
+        echo "Sonar-Scan Of: ${serviceName}"
 
         dir(serviceName) {
 
-            sh 'mvn clean package'
+            withSonarQubeEnv('sonar-server') {
+
+                sh '''
+                    echo "===== DEBUG ====="
+                    pwd
+                    which mvn
+                    mvn --version
+                    echo "SONAR_HOST_URL=$SONAR_HOST_URL"
+                    ls -la
+                    echo "================="
+                '''
+
+                sh """
+                    mvn clean verify \
+                    org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                    -Dsonar.projectKey=${service.sonarKey} \
+                    -Dsonar.projectName=${service.name}
+                """
+            }
         }
     }
     
