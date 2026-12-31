@@ -34,6 +34,17 @@ def call(String serviceName) {
             -o reports/trivy-fs-report.html \
             .
             '''
+
+            publishHTML(
+            target: [
+                allowMissing: false,
+                alwaysLinkToLastBuild: false,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: 'trivy-fs-report.html',
+                reportName: "Trivy FS Report - ${serviceName}"
+            ]
+        )
         }
     }
 
