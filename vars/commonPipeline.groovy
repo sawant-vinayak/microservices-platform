@@ -15,6 +15,24 @@ def call(String serviceName) {
 
     echo "Docker Image: ${imageName}"
 
+
+
+    stage("Trivy FS scan - ${serviceName}") {
+
+        echo "Building service: ${serviceName}"
+
+        dir(serviceName) {
+
+             sh '''
+                trivy fs \
+                --severity HIGH,CRITICAL \
+                --scanners vuln,secret,misconfig \
+                .
+            '''
+        }
+    }
+
+
     
 
     stage("Maven Build - ${serviceName}") {
