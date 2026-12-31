@@ -24,14 +24,14 @@ def call(String serviceName) {
         dir(serviceName) {
 
             sh '''
-            mkdir -p reports/${serviceName}
+            mkdir -p reports
 
             trivy fs \
             --offline-scan \
             --scanners vuln \
             --format template \
             --template "@/usr/local/share/trivy/templates/html.tpl" \
-            -o reports/${serviceName}/trivy-fs-reports/${serviceName}-report.html \
+            -o reports/trivy-fs-reports/${serviceName}-report.html \
             .
             '''
 
