@@ -69,13 +69,13 @@ def call(String serviceName) {
         dir(serviceName) {
 
             withSonarQubeEnv('sonar-server') {
-
-                    sh """
-                    mvn clean verify \
-                    org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                    -Dsonar.projectKey=Shared-Library-MS-Project-${service.sonarKey} \
-                    -Dsonar.projectName=Shared-Library-MS-Project-${service.name}
-                    """
+                    
+                sh """
+                mvn clean verify \\
+                    org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \\
+                    -Dsonar.projectKey=Shared-Library-MS-Project-${serviceName} \\
+                    -Dsonar.projectName=Shared-Library-MS-Project-${serviceName}
+                """
             }
         }
     }
